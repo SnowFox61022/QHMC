@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -189,6 +190,16 @@
       .cyber-btn { font-size:0.55rem; padding:14px 32px; }
       .server-addr { padding:16px 24px; }
     }
+    /* ===== GitHub Pages 混合内容提示 ===== */
+    .mixed-content-overlay {
+      position: absolute; inset:0; z-index:10;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      background: rgba(26, 26, 46, 0.92);
+      backdrop-filter: blur(4px);
+      color: #c4b89a; text-align:center; padding:20px;
+      border: 2px dashed #3a8fd4;
+    }
+    .mixed-content-overlay svg { width:48px; height:48px; margin-bottom:12px; color:#f5a623; }
   </style>
 </head>
 <body>
@@ -242,7 +253,7 @@
       <div class="w-56 h-[3px] deco-line mb-10" aria-hidden="true"></div>
       <p class="text-xl md:text-2xl text-[#c4b89a] mb-6 tracking-widest text-center max-w-xl font-light">纯净生存插件服 · 稳定联机不卡顿</p>
 
-      <!-- 服务器地址 - 修复bug：移除gradient-text，使用纯白色+发光 -->
+      <!-- 服务器地址 -->
       <div class="server-addr mt-8 mb-6 text-center" style="user-select:text !important;" role="text" aria-label="服务器地址 vps7.elfidc.com:21334">
         <span class="text-xs text-gray-400 uppercase tracking-[0.3em] mb-3 block">服务器地址</span>
         <div class="text-3xl md:text-4xl font-bold tracking-wider text-white glow">
@@ -311,7 +322,7 @@
       </div>
     </section>
 
-    <!-- ===== 实时地图 ===== -->
+    <!-- ===== 实时地图（GitHub Pages 优化版） ===== -->
     <section class="py-24 px-6 relative" aria-labelledby="map-title">
       <div class="max-w-5xl mx-auto">
         <div class="text-center mb-8">
@@ -319,9 +330,23 @@
           <h2 id="map-title" class="text-3xl md:text-4xl font-bold mb-4"><span class="gradient-text">服务器地图</span></h2>
           <p class="text-[#a09880] text-sm">查看玩家动向，探索世界坐标</p>
         </div>
-        <div class="glass-card overflow-hidden mb-6" style="padding:8px;">
-          <div class="relative h-[500px] md:h-[700px]">
-            <iframe src="http://vps7.elfidc.com:21109" class="absolute inset-0 w-full h-full" frameborder="0" loading="lazy" title="服务器实时地图"></iframe>
+        <div class="glass-card overflow-hidden mb-6 relative" style="padding:8px;">
+          <div class="relative h-[500px] md:h-[700px] w-full bg-[#0a0a15]">
+            <!-- 由于 GitHub Pages 使用 HTTPS，而地图源是 HTTP，浏览器会阻止混合内容。
+                 这里使用一个优雅的降级方案：显示提示层 + 新窗口打开按钮 -->
+            <div class="mixed-content-overlay">
+              <svg class="w-12 h-12 text-amber-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+              </svg>
+              <p class="text-lg font-bold text-white">🔒 混合内容被浏览器拦截</p>
+              <p class="text-sm text-[#a09880] max-w-md mt-2">由于 GitHub Pages 强制使用 HTTPS，而地图服务器（HTTP）未被安全加密，浏览器默认禁止加载。</p>
+              <p class="text-sm text-[#a09880] mt-1">您可以点击下方按钮在新窗口打开（新窗口不受此限制），或在浏览器地址栏点击盾牌图标选择“允许不安全内容”。</p>
+              <a href="http://vps7.elfidc.com:21109" target="_blank" rel="noopener noreferrer" class="mt-6 px-8 py-3 bg-gradient-to-r from-[#7ec850] to-[#5d8b3c] text-white font-bold tracking-wider hover:opacity-90 transition-opacity shadow-lg" style="border:3px solid #4a6d2e; box-shadow:inset 0 2px 0 rgba(255,255,255,0.2), 0 4px 0 #3a5a1e;">
+                🗺️ 在新窗口打开地图
+              </a>
+            </div>
+            <!-- 仍然保留 iframe，如果用户手动允许混合内容，它就能正常工作 -->
+            <iframe src="http://vps7.elfidc.com:21109" class="absolute inset-0 w-full h-full" frameborder="0" loading="lazy" title="服务器实时地图" style="z-index:0;"></iframe>
           </div>
         </div>
         <div class="text-center">
@@ -329,6 +354,7 @@
             <span>在新窗口打开地图</span>
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </a>
+          <p class="text-xs text-[#6b6350] mt-4">💡 如果地图未显示，请点击浏览器地址栏的盾牌图标，选择“加载不安全脚本”</p>
         </div>
       </div>
     </section>
